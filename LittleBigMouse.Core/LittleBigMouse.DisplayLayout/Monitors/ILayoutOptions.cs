@@ -150,16 +150,16 @@ public interface ILayoutOptions : INotifyPropertyChanged // Change IPropertyChan
    /// - Strait
    /// - Cross
    /// <para>
-   /// These two strings are the WIRE values, and the only ones that mean anything. They are
+   /// These are the canonical wire values. They are
    /// written verbatim into the saved layouts (layouts/*.json) and into the <c>Algorithm</c>
    /// attribute of the ZonesLayout XML sent to the daemon, which parses them in
-   /// <c>rust/crates/lbm-zones/src/layout.rs</c>. Anything else the daemon reads as
+   /// <c>rust/crates/lbm-zones/src/layout.rs</c>. The daemon reads unknown values as
    /// "Strait", silently — an unknown algorithm is not an error.
    /// </para>
    /// <para>
-   /// This list used to say "CornerCrossing", which no version has ever written and the daemon
-   /// has never understood. Keep it in step with <c>LbmOptionsViewModel.AlgorithmList</c> (the
-   /// only thing that produces these values) and with <c>wire-contract/README.md</c>.
+   /// The daemon also accepts "CornerCrossing" as a legacy alias for "Cross". The
+   /// <c>LbmOptionsViewModel.DiagonalCrossingEnabled</c> toggle writes the
+   /// canonical values. See <c>wire-contract/README.md</c>.
    /// </para>
    /// <para>
    /// "Strait" is a misspelling of "Straight" kept on purpose: renaming it would silently reset

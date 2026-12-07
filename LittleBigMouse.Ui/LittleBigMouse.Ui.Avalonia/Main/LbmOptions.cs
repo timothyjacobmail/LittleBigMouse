@@ -252,9 +252,9 @@ public class LbmOptions : SavableReactiveModel, ILayoutOptions
     /// - Strait
     /// - Cross
     /// <para>
-    /// The wire values, and the only ones the daemon understands — see
+    /// The canonical wire values. See
     /// <see cref="LittleBigMouse.DisplayLayout.Monitors.ILayoutOptions.Algorithm"/> and
-    /// <c>wire-contract/README.md</c>. Produced by <c>LbmOptionsViewModel.AlgorithmList</c>.
+    /// <c>wire-contract/README.md</c>. Produced by <c>LbmOptionsViewModel.DiagonalCrossingEnabled</c>.
     /// </para>
     /// </summary>
     [DataMember]

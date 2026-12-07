@@ -35,12 +35,6 @@ public class LbmOptionsViewModel : ViewModel<ILayoutOptions>
             LocalizedItem(LbmLocalizer.SimplifiedChinese, "Options.Language.ChineseSimplified")
         ];
 
-        AlgorithmList =
-        [
-            LocalizedItem("Strait", "Options.Algorithm.Strait.Caption", "Options.Algorithm.Strait.Description"),
-            LocalizedItem("Cross", "Options.Algorithm.Cross.Caption", "Options.Algorithm.Cross.Description")
-        ];
-
         BorderValuesList =
         [
             LocalizedItem("PerModel", "Options.BorderValues.PerModel.Caption", "Options.BorderValues.PerModel.Description"),
@@ -150,8 +144,10 @@ public class LbmOptionsViewModel : ViewModel<ILayoutOptions>
             .ToProperty(this, e => e.AdjustSpeedAllowed)
             .DisposeWith(this);
 
-        _selectedAlgorithm = this.WhenAnyValue(e => e.Model.Algorithm)
-            .Select(a => AlgorithmList.Find(e => e.Id == a)).ToProperty(this, nameof(SelectedAlgorithm));
+        _diagonalCrossingEnabled = this.WhenAnyValue(e => e.Model.Algorithm)
+            .Select(algorithm => algorithm is "Cross" or "CornerCrossing")
+            .ToProperty(this, nameof(DiagonalCrossingEnabled))
+            .DisposeWith(this);
 
         _selectedBorderValues = this.WhenAnyValue(e => e.Model.BorderValues)
             .Select(a => BorderValuesList.Find(e => e.Id == a)).ToProperty(this, nameof(SelectedBorderValues));
@@ -355,22 +351,20 @@ public class LbmOptionsViewModel : ViewModel<ILayoutOptions>
     }
     ListItem? _selectedLanguage;
 
-    public List<ListItem> AlgorithmList { get; }
-
     public List<ListItem> BorderValuesList { get; }
 
     public List<ListItem> PriorityList { get; }
 
-    public ListItem? SelectedAlgorithm
+    public bool DiagonalCrossingEnabled
     {
-        get => _selectedAlgorithm.Value;
+        get => _diagonalCrossingEnabled.Value;
         set
         {
             if (Model == null) return;
-            Model.Algorithm = value?.Id ?? "";
+            Model.Algorithm = value ? "Cross" : "Strait";
         }
     }
-    readonly ObservableAsPropertyHelper<ListItem?> _selectedAlgorithm;
+    readonly ObservableAsPropertyHelper<bool> _diagonalCrossingEnabled;
 
     public ListItem? SelectedBorderValues
     {

@@ -170,30 +170,11 @@
 					<TextBlock Classes="SectionHeader" Text="{loc:Tr Options.Section.Mouse}"/>
 
 					<Border Classes="SettingCard">
-						<StackPanel>
-							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Algorithm}"
-							                     Header="{loc:Tr Options.Algorithm.Header}"
-							                     Description="{loc:Tr Options.Algorithm.Description}"/>
-							<!-- AutoScrollToSelectedItem off: these lists hold two or three cards and are
-							     visible whole, so scrolling to the selection buys nothing — but the request
-							     travels up to the settings scroller, which then opens the panel part-way
-							     down instead of at the top. -->
-							<ListBox Classes="ChoiceCards" Margin="14,0,6,12" AutoScrollToSelectedItem="False"
-							         ItemsSource="{Binding AlgorithmList}"
-							         SelectedItem="{Binding SelectedAlgorithm}">
-								<ListBox.ItemTemplate>
-									<DataTemplate>
-										<StackPanel x:DataType="options:ListItem" Spacing="2">
-											<TextBlock Text="{Binding Caption}" FontSize="13"
-											           Foreground="{DynamicResource Lbm.Brushes.Text.Primary}"/>
-											<TextBlock Text="{Binding Description}" FontSize="11"
-											           Foreground="{DynamicResource Lbm.Brushes.Text.Secondary}"
-											           TextWrapping="Wrap"/>
-										</StackPanel>
-									</DataTemplate>
-								</ListBox.ItemTemplate>
-							</ListBox>
-						</StackPanel>
+						<controls:SettingRow Icon="{StaticResource Lbm.Icon.Algorithm}"
+						                     Header="{loc:Tr Options.DiagonalCrossing.Header}"
+						                     Description="{loc:Tr Options.DiagonalCrossing.Description}">
+							<ToggleSwitch IsChecked="{Binding DiagonalCrossingEnabled, FallbackValue=false, Mode=TwoWay}"/>
+						</controls:SettingRow>
 					</Border>
 
 					<Border Classes="SettingCard">

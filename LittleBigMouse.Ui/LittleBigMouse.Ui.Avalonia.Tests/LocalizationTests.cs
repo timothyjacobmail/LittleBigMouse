@@ -75,12 +75,12 @@ public sealed class LocalizationTests : IDisposable
         LbmLocalizer.Current.SetLanguage("en");
         using var vm = new LbmOptionsViewModel(new FakeProcessesCollector(), new FakeMainService(), new FakeDaemon());
 
-        Assert.Equal("Corner crossing", vm.AlgorithmList.Single(i => i.Id == "Cross").Caption);
+        Assert.Equal("Per model", vm.BorderValuesList.Single(i => i.Id == "PerModel").Caption);
 
         LbmLocalizer.Current.SetLanguage("zh-CN");
 
-        Assert.Equal(["Strait", "Cross"], vm.AlgorithmList.Select(i => i.Id).ToArray());
-        Assert.NotEqual("Corner crossing", vm.AlgorithmList.Single(i => i.Id == "Cross").Caption);
+        Assert.Equal(["PerModel", "PerMonitor"], vm.BorderValuesList.Select(i => i.Id).ToArray());
+        Assert.NotEqual("Per model", vm.BorderValuesList.Single(i => i.Id == "PerModel").Caption);
     }
 
     [Fact]
